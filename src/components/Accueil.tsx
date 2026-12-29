@@ -8,12 +8,14 @@ import { Compte, Coche, Croix, Loupe, Panier } from "./Icones";
 import { Installer } from "./Installer";
 import { CarteProduit } from "./CarteProduit";
 import { Photo } from "./Photo";
+import { Recu, TicketRetrait } from "./Papiers";
 
 export type Mode = "moi" | "proche";
 type Quantites = Partial<Record<ProduitId, number>>;
 type Memoire = { mode: Mode; magasinId: string | null; panier: Quantites };
 
 const CLE = "kivo-accueil";
+const rayons = ["Épicerie", "Petit-déjeuner", "Hygiène", "Maison"];
 
 /** Ne garde que des valeurs connues, au cas où la copie enregistrée serait ancienne ou abîmée. */
 function relire(): Memoire | null {
@@ -171,6 +173,11 @@ export function Accueil() {
       </header>
 
       <main id="haut">
+        <nav aria-label="Rayons" className="bande hidden gap-1 border-b border-texte/10 md:flex">
+          {rayons.map((x) => (
+            <button key={x} type="button" onClick={() => setRecherche(x)} className="-ml-3 min-h-12 rounded-lg px-3 pr-6 font-semibold underline-offset-4 hover:text-fuchsia hover:underline">{x}</button>
+          ))}
+        </nav>
         <div className="bande py-3 md:hidden">{champ("recherche-tel", "relative")}</div>
 
         {enRecherche ? (
@@ -184,9 +191,9 @@ export function Accueil() {
           </section>
         ) : (
           <>
-            {/* Promesse : la photo change selon la personne qui récupère */}
-            <section className="grid md:min-h-[min(42rem,calc(100svh-7rem))] md:grid-cols-[1fr_1.15fr]">
-              <div className="relative h-[min(36svh,20rem)] overflow-hidden md:order-2 md:h-auto">
+            {/* Promesse */}
+            <section className="grid bg-safran md:min-h-[min(44rem,calc(100svh-10rem))] md:grid-cols-[1.08fr_1fr]">
+              <div className="relative h-[min(33svh,19rem)] md:order-2 md:h-auto">
                 {([
                   ["moi", "Une cliente pousse son chariot dans un supermarché", "object-[50%_18%]"],
                   ["proche", "Une femme commande depuis son canapé, sur son téléphone", "object-[50%_45%]"],
@@ -197,33 +204,34 @@ export function Accueil() {
                     alt={mode === v ? alt : ""}
                     largeur={1500}
                     hauteur={1339}
-                    sizes="(min-width: 768px) 54vw, 65vw"
+                    sizes="(min-width: 768px) 50vw, 65vw"
                     prioritaire={v === "moi"}
                     className={`absolute inset-0 size-full transition-opacity duration-500 ${cadrage} ${mode === v ? "opacity-100" : "opacity-0"}`}
                   />
                 ))}
+                <TicketRetrait pour={enProche ? "ton proche" : "toi"} className="absolute right-4 -bottom-6 md:right-auto md:bottom-12 md:-left-16" />
               </div>
-              <div className="px-5 py-7 md:self-center md:py-14 md:pr-14 md:pl-[max(1.25rem,calc((100vw-76rem)/2))]">
-                <h1 className="text-[2.25rem] leading-[1.06] font-extrabold tracking-[-0.03em] md:text-[clamp(2.75rem,4.4vw,4.25rem)]">
+              <div className="px-5 pt-10 pb-8 md:self-center md:py-14 md:pr-24 md:pl-[max(1.25rem,calc((100vw-76rem)/2))]">
+                <h1 className="text-[clamp(2.625rem,12.2vw,4rem)] leading-[0.95] font-black tracking-[-0.045em] text-prune md:text-[clamp(3.25rem,6vw,6rem)]">
                   Tes courses sont prêtes. Il reste à les récupérer.
                 </h1>
-                <p className="mt-4 max-w-md text-lg leading-snug md:min-h-[2.8em] md:text-xl" aria-live="polite">
-                  {enProche
-                    ? "Tu paies d'où tu es. Ton proche montre le code au magasin et repart avec les courses."
-                    : `Tu commandes à ${config.ville}, tu montres ton code au magasin, tu repars avec tes courses.`}
-                </p>
-                <fieldset className="mt-5 max-w-md">
+                <fieldset className="mt-6 max-w-md md:mt-8">
                   <legend className="sr-only">Qui récupère la commande ?</legend>
-                  <div className="grid grid-cols-2 gap-2">
+                  <div className="grid grid-cols-2 rounded-[0.625rem] ring-2 ring-prune ring-inset">
                     {([["moi", "Je récupère"], ["proche", "Pour un proche"]] as const).map(([v, texte]) => (
-                      <label key={v} className="grid min-h-12 cursor-pointer place-items-center rounded-[0.625rem] px-2 text-center font-bold ring-1 ring-texte/30 ring-inset has-checked:bg-prune/8 has-checked:text-prune has-checked:ring-2 has-checked:ring-prune has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-fuchsia">
+                      <label key={v} className="grid min-h-12 cursor-pointer place-items-center rounded-[0.625rem] px-2 text-center font-bold text-prune has-checked:bg-prune has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-prune">
                         <input type="radio" name="mode" value={v} checked={mode === v} onChange={() => setMode(v)} className="sr-only" />
                         {texte}
                       </label>
                     ))}
                   </div>
                 </fieldset>
-                <a href="#magasins" className="bouton mt-3 min-h-14 w-full max-w-md bg-safran text-lg hover:bg-[#FFC248]">Choisir un magasin</a>
+                <p className="mt-4 min-h-[2.8em] max-w-md text-lg leading-snug font-medium" aria-live="polite">
+                  {enProche
+                    ? "Tu paies d'où tu es. Ton proche montre le code au magasin et repart avec les courses."
+                    : `Tu commandes à ${config.ville}, tu montres ton code au magasin, tu repars avec tes courses.`}
+                </p>
+                <a href="#magasins" className="bouton mt-4 min-h-14 w-full max-w-md bg-fuchsia text-lg text-white hover:bg-prune">Choisir un magasin</a>
               </div>
             </section>
 
@@ -235,12 +243,15 @@ export function Accueil() {
                   const choisi = m.id === magasinId;
                   return (
                     <li key={m.id} className="flex flex-col">
-                      <Photo nom={m.id} alt="" largeur={1000} hauteur={750} sizes="(min-width: 768px) 32vw, 60vw" className={`aspect-[4/3] w-full rounded-xl ${choisi ? "outline-4 outline-offset-2 outline-prune" : ""}`} />
+                      <div className="relative">
+                        <Photo nom={m.id} alt="" largeur={1000} hauteur={750} sizes="(min-width: 768px) 32vw, 60vw" className={`aspect-[4/3] w-full rounded-xl ${choisi ? "outline-4 outline-offset-2 outline-prune" : ""}`} />
+                        <p className="absolute bottom-0 left-0 rounded-tr-xl rounded-bl-xl bg-prune px-4 py-2.5 leading-none text-white">
+                          Prêt en <strong className="text-xl">{m.delai.replaceAll(" ", "\u00a0")}</strong>
+                        </p>
+                      </div>
                       <h3 className="mt-4 text-2xl leading-tight font-bold">{m.nom}</h3>
                       <p className="mt-1 mb-4">
                         {m.quartier}, ouvert de {m.horaires.replace(/(\d) h/g, "$1\u00a0h").replace(" à ", " à\u00a0")}
-                        <br />
-                        Commande prête en <strong>{m.delai.replaceAll(" ", "\u00a0")}</strong>
                       </p>
                       <button
                         type="button"
@@ -278,7 +289,7 @@ export function Accueil() {
                   <li key={t} className="grid grid-cols-[8.5rem_1fr] items-center gap-5 md:block">
                     <Photo nom={image} alt="" largeur={1000} hauteur={1000} sizes="(min-width: 768px) 32vw, 9rem" className="aspect-square w-full rounded-xl md:aspect-[5/4]" />
                     <div className="md:mt-5">
-                      <h3 className="text-2xl leading-tight font-bold">{i + 1}. {t}</h3>
+                      <h3 className="text-[1.75rem] leading-tight font-extrabold md:text-4xl"><span className="text-safran">{i + 1}.</span> {t}</h3>
                       <p className="mt-1.5 max-w-sm text-lg leading-snug">{d}</p>
                     </div>
                   </li>
@@ -287,22 +298,19 @@ export function Accueil() {
             </section>
 
             {/* Frais */}
-            <section className="bande py-12 md:py-20">
-              <h2 className="titre">Les frais, dès maintenant</h2>
-              <dl className="mt-6 divide-y divide-texte/20 border-y border-texte/20 md:mt-9">
-                <div className="grid gap-x-8 gap-y-1 py-6 md:grid-cols-[1fr_auto] md:items-center">
-                  <dt className="text-xl font-bold">Tu paies depuis le Cameroun</dt>
-                  <dd className="row-span-2 text-5xl font-extrabold tracking-tight md:text-6xl">0&nbsp;FCFA</dd>
-                  <dd className="text-lg">Le prix du magasin, rien de plus.</dd>
-                </div>
-                <div className="grid gap-x-8 gap-y-1 py-6 md:grid-cols-[1fr_auto] md:items-center">
-                  <dt className="text-xl font-bold">Tu paies depuis la France</dt>
-                  <dd className="row-span-2 text-5xl font-extrabold tracking-tight md:text-6xl">{config.fraisFranceEuros}&nbsp;€</dd>
-                  <dd className="text-lg">
-                    Pour {fcfa(10000)} de courses : {euros(enEuros(10000))} + {euros(config.fraisFranceEuros)}, soit {euros(enEuros(10000) + config.fraisFranceEuros)}.
-                  </dd>
-                </div>
-              </dl>
+            <section className="bande bg-fuchsia sur-sombre py-12 text-white md:grid md:grid-cols-[1fr_1.35fr] md:items-center md:gap-14 md:py-20">
+              <div>
+                <h2 className="titre">Les frais, dès maintenant</h2>
+                <p className="mt-3 max-w-sm text-lg">Voici ce que tu paies pour {fcfa(10000)} de courses.</p>
+              </div>
+              <div className="mt-8 grid gap-6 sm:grid-cols-2 md:mt-0">
+                <Recu titre="Depuis le Cameroun" lignes={[["Tes courses", fcfa(10000)], [`Frais ${config.nom}`, fcfa(0)]]} total={fcfa(10000)} />
+                <Recu
+                  titre="Depuis la France"
+                  lignes={[["Tes courses", euros(enEuros(10000))], [`Frais ${config.nom}`, euros(config.fraisFranceEuros)]]}
+                  total={euros(enEuros(10000) + config.fraisFranceEuros)}
+                />
+              </div>
             </section>
 
             <Installer />

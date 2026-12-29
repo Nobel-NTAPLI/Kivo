@@ -19,7 +19,7 @@ Si le nom change, refaire aussi les icônes PNG de `public/` et `src/app/`.
 
 ## Photos
 
-Photos Pexels, utilisables sans crédit obligatoire selon la [licence Pexels](https://www.pexels.com/license/). Les personnes et marques visibles ne cautionnent pas KIVO : ne pas le laisser entendre. À remplacer par les photos des vrais magasins et produits.
+Photos Pexels, utilisables sans crédit obligatoire selon la [licence Pexels](https://www.pexels.com/license/). Les personnes et marques visibles ne cautionnent pas KIVO : ne pas le laisser entendre. Photos provisoires : pour mettre les tiennes, voir `photos/LISEZ-MOI.md`.
 
 - `hero-moi` : https://www.pexels.com/photo/30688912/
 - `hero-proche` : https://www.pexels.com/photo/5711715/
