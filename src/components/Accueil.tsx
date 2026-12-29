@@ -7,8 +7,7 @@ import { enEuros, euros, fcfa, sansAccents } from "@/format";
 import { Compte, Coche, Croix, Loupe, Panier } from "./Icones";
 import { Installer } from "./Installer";
 import { CarteProduit } from "./CarteProduit";
-import { Image3D } from "./Image3D";
-import { TableDeProduits } from "./TableDeProduits";
+import { Photo } from "./Photo";
 
 export type Mode = "moi" | "proche";
 type Quantites = Partial<Record<ProduitId, number>>;
@@ -111,7 +110,7 @@ export function Accueil() {
       }}
     >
       <label htmlFor={id} className="sr-only">Rechercher un produit</label>
-      <span className="pointer-events-none absolute inset-y-0 left-4 flex items-center text-prune"><Loupe /></span>
+      <span className="pointer-events-none absolute inset-y-0 left-3.5 flex items-center"><Loupe /></span>
       <input
         id={id}
         type="search"
@@ -123,117 +122,135 @@ export function Accueil() {
         placeholder="Riz, huile, savon"
         autoComplete="off"
         enterKeyHint="search"
-        className="h-12 w-full rounded-full bg-creme pr-12 pl-12 text-base text-texte placeholder:text-texte/70"
+        className="h-12 w-full rounded-[0.625rem] bg-sable pr-12 pl-11 text-base ring-1 ring-texte/15 placeholder:text-texte/70"
       />
       {recherche && (
-        <button type="button" aria-label="Effacer la recherche" onClick={() => setRecherche("")} className="absolute top-0.5 right-1 grid size-11 place-items-center text-texte">
+        <button type="button" aria-label="Effacer la recherche" onClick={() => setRecherche("")} className="absolute top-0.5 right-0.5 grid size-11 place-items-center">
           <Croix />
         </button>
       )}
     </form>
   );
 
-  const carte = (p: (typeof produits)[number], grande = false) => (
+  const carte = (p: (typeof produits)[number], large = false) => (
     <CarteProduit
       key={p.id}
       produit={p}
-      grande={grande}
+      large={large}
       quantite={panier[p.id] ?? 0}
       enEuros={enProche}
       epuise={magasin?.epuises.includes(p.id) ? magasin.nom : null}
       changer={(d) => changer(p.id, d)}
     />
   );
+  const grille = "grid grid-cols-2 gap-x-4 gap-y-9 md:grid-cols-3 md:gap-x-6 lg:grid-cols-5";
 
   return (
     <>
-      <p className="bg-nuit px-4 py-1.5 text-center text-sm text-creme">Démo : magasins et prix fictifs</p>
+      <p className="bg-prune px-4 py-1.5 text-center text-sm text-white">Démo : magasins et prix fictifs, photos d&apos;illustration</p>
 
-      <header className="bande sticky top-0 z-20 flex h-16 items-center gap-2 bg-prune text-creme md:h-20 md:gap-8">
-        <a href="#haut" onClick={() => setRecherche("")} className="flex h-11 items-center font-titre text-[2rem] font-black tracking-tight" aria-label={`${config.nom}, accueil`}>
+      <header className="bande sticky top-0 z-20 flex h-16 items-center gap-2 border-b border-texte/10 bg-white md:h-20 md:gap-8">
+        <a href="#haut" onClick={() => setRecherche("")} className="flex h-11 items-center font-logo text-[2rem] font-black tracking-tight text-prune" aria-label={`${config.nom}, accueil`}>
           {config.nom}
         </a>
         {champ("recherche-ordi", "relative hidden max-w-lg flex-1 md:block")}
         <div className="ml-auto flex items-center gap-1 md:gap-3">
-          <button type="button" onClick={() => bientot("Connexion")} className="flex h-11 min-w-11 items-center justify-center gap-2 rounded-full px-2.5 font-semibold hover:bg-nuit">
+          <button type="button" onClick={() => bientot("Connexion")} className="flex h-11 min-w-11 items-center justify-center gap-2 rounded-lg px-2.5 font-semibold hover:bg-sable">
             <Compte /><span className="sr-only sm:not-sr-only">Connexion</span>
           </button>
           <button
             type="button"
             onClick={() => bientot("Panier")}
             aria-label={`Panier, ${nombre} article${nombre > 1 ? "s" : ""}`}
-            className="flex h-11 items-center gap-2 rounded-full bg-safran pr-2 pl-3.5 font-bold text-prune"
+            className="flex h-11 items-center gap-2 rounded-lg bg-prune pr-2.5 pl-3 font-bold text-white"
           >
             <Panier /><span className="hidden sm:inline">Panier</span>
-            <span className="grid h-7 min-w-7 place-items-center rounded-full bg-prune px-1.5 text-sm text-creme tabular-nums">{nombre}</span>
+            <span className="grid h-6 min-w-6 place-items-center rounded-full bg-safran px-1.5 text-sm text-texte tabular-nums">{nombre}</span>
           </button>
         </div>
       </header>
 
       <main id="haut">
-        <div className="bande bg-prune pt-1 pb-4 md:hidden">{champ("recherche-tel", "relative")}</div>
+        <div className="bande py-3 md:hidden">{champ("recherche-tel", "relative")}</div>
 
         {enRecherche ? (
-          <section className="sur-clair bande min-h-[70vh] pt-8 pb-16 md:pt-14">
-            <h1 className="text-4xl font-black" aria-live="polite">
+          <section className="bande min-h-[70vh] pt-5 pb-16 md:pt-12">
+            <h1 className="titre" aria-live="polite">
               {trouves.length === 0 ? `Aucun produit pour « ${recherche.trim()} »` : `${trouves.length} produit${trouves.length > 1 ? "s" : ""} pour « ${recherche.trim()} »`}
             </h1>
-            {trouves.length === 0 && <p className="mt-3 max-w-prose text-lg">Essaie un mot plus simple, comme riz, savon ou bébé.</p>}
-            <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">{trouves.map((p) => carte(p))}</div>
-            <button type="button" onClick={() => setRecherche("")} className="bouton mt-10 bg-prune text-creme">Revenir à l&apos;accueil</button>
+            {trouves.length === 0 && <p className="mt-3 max-w-prose text-lg">Essaie un mot plus simple, comme riz, savon ou huile.</p>}
+            <div className={`mt-6 ${grille}`}>{trouves.map((p) => carte(p))}</div>
+            <button type="button" onClick={() => setRecherche("")} className="bouton mt-10 bg-prune text-white">Revenir à l&apos;accueil</button>
           </section>
         ) : (
           <>
-            {/* Promesse */}
-            <TableDeProduits>
-              <h1 className="text-[clamp(2.5rem,11.5vw,4.5rem)] leading-[0.96] font-black tracking-tight text-safran md:text-[clamp(3rem,5vw,5rem)]">
-                Tes courses sont prêtes. Il reste à les récupérer.
-              </h1>
-              <fieldset className="mx-auto mt-5 max-w-md">
-                <legend className="sr-only">Qui récupère la commande ?</legend>
-                <div className="grid grid-cols-2 gap-1 rounded-full bg-nuit p-1">
-                  {([["moi", "Je récupère"], ["proche", "Pour un proche"]] as const).map(([v, texte]) => (
-                    <label key={v} className="grid min-h-12 cursor-pointer place-items-center rounded-full px-2 text-center font-bold transition-colors has-checked:bg-creme has-checked:text-prune has-focus-visible:outline-3 has-focus-visible:outline-safran">
-                      <input type="radio" name="mode" value={v} checked={mode === v} onChange={() => setMode(v)} className="sr-only" />
-                      {texte}
-                    </label>
-                  ))}
-                </div>
-              </fieldset>
-              <p className="mx-auto mt-4 min-h-[2.8em] max-w-md text-lg leading-snug" aria-live="polite">
-                {enProche
-                  ? "Tu paies d'où tu es. Ton proche montre le code au magasin et repart avec les courses."
-                  : `Tu commandes à ${config.ville}, tu montres ton code au magasin, tu repars avec tes courses.`}
-              </p>
-              <a href="#magasins" className="bouton mt-4 min-h-14 w-full max-w-md bg-rose text-lg text-texte hover:bg-[#FFA6CA] sm:w-auto sm:px-10">Choisir un magasin</a>
-            </TableDeProduits>
+            {/* Promesse : la photo change selon la personne qui récupère */}
+            <section className="grid md:min-h-[min(42rem,calc(100svh-7rem))] md:grid-cols-[1fr_1.15fr]">
+              <div className="relative h-[min(36svh,20rem)] overflow-hidden md:order-2 md:h-auto">
+                {([
+                  ["moi", "Une cliente pousse son chariot dans un supermarché", "object-[50%_18%]"],
+                  ["proche", "Une femme commande depuis son canapé, sur son téléphone", "object-[50%_45%]"],
+                ] as const).map(([v, alt, cadrage]) => (
+                  <Photo
+                    key={v}
+                    nom={`hero-${v}`}
+                    alt={mode === v ? alt : ""}
+                    largeur={1500}
+                    hauteur={1339}
+                    sizes="(min-width: 768px) 54vw, 65vw"
+                    prioritaire={v === "moi"}
+                    className={`absolute inset-0 size-full transition-opacity duration-500 ${cadrage} ${mode === v ? "opacity-100" : "opacity-0"}`}
+                  />
+                ))}
+              </div>
+              <div className="px-5 py-7 md:self-center md:py-14 md:pr-14 md:pl-[max(1.25rem,calc((100vw-76rem)/2))]">
+                <h1 className="text-[2.25rem] leading-[1.06] font-extrabold tracking-[-0.03em] md:text-[clamp(2.75rem,4.4vw,4.25rem)]">
+                  Tes courses sont prêtes. Il reste à les récupérer.
+                </h1>
+                <p className="mt-4 max-w-md text-lg leading-snug md:min-h-[2.8em] md:text-xl" aria-live="polite">
+                  {enProche
+                    ? "Tu paies d'où tu es. Ton proche montre le code au magasin et repart avec les courses."
+                    : `Tu commandes à ${config.ville}, tu montres ton code au magasin, tu repars avec tes courses.`}
+                </p>
+                <fieldset className="mt-5 max-w-md">
+                  <legend className="sr-only">Qui récupère la commande ?</legend>
+                  <div className="grid grid-cols-2 gap-2">
+                    {([["moi", "Je récupère"], ["proche", "Pour un proche"]] as const).map(([v, texte]) => (
+                      <label key={v} className="grid min-h-12 cursor-pointer place-items-center rounded-[0.625rem] px-2 text-center font-bold ring-1 ring-texte/30 ring-inset has-checked:bg-prune/8 has-checked:text-prune has-checked:ring-2 has-checked:ring-prune has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-fuchsia">
+                        <input type="radio" name="mode" value={v} checked={mode === v} onChange={() => setMode(v)} className="sr-only" />
+                        {texte}
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+                <a href="#magasins" className="bouton mt-3 min-h-14 w-full max-w-md bg-safran text-lg hover:bg-[#FFC248]">Choisir un magasin</a>
+              </div>
+            </section>
 
             {/* Magasins */}
-            <section id="magasins" className="sur-clair bande py-14 md:py-24">
+            <section id="magasins" className="bande bg-sable py-12 md:py-20">
               <h2 className="titre">Magasins à {config.ville}</h2>
-              <ul className="mt-7 grid gap-5 md:mt-12 md:grid-cols-3 md:gap-6">
+              <ul className="mt-6 grid gap-9 md:mt-9 md:grid-cols-3 md:gap-6">
                 {magasins.map((m) => {
                   const choisi = m.id === magasinId;
                   return (
-                    <li key={m.id} className="flex flex-col overflow-hidden rounded-[2rem]" style={{ background: m.fond }}>
-                      <Image3D nom={m.id} largeur={900} hauteur={818} className="mx-auto w-[88%] md:w-full" />
-                      <div className={`mt-auto rounded-t-[2rem] p-5 transition-colors md:p-6 ${choisi ? "bg-prune text-creme" : "bg-[#FFE0AE]"}`}>
-                        <h3 className="text-[1.75rem] leading-tight font-black">{m.nom}</h3>
-                        <p className="text-lg">{m.quartier}</p>
-                        <dl className="mt-3 mb-5 grid grid-cols-2 gap-3 leading-snug">
-                          <div><dt className="text-sm">Ouvert de</dt><dd className="text-lg font-bold">{m.horaires.replace(/(\d) h/g, "$1\u00a0h")}</dd></div>
-                          <div><dt className="text-sm">Prêt en</dt><dd className="text-lg font-bold">{m.delai}</dd></div>
-                        </dl>
-                        <button
-                          type="button"
-                          aria-pressed={choisi}
-                          aria-label={`${choisi ? "Magasin choisi" : "Choisir"} : ${m.nom}`}
-                          onClick={() => choisir(m)}
-                          className={`bouton w-full ${choisi ? "bg-safran text-prune" : "bg-prune text-creme hover:bg-nuit"}`}
-                        >
-                          {choisi ? <><Coche />Magasin choisi</> : "Choisir"}
-                        </button>
-                      </div>
+                    <li key={m.id} className="flex flex-col">
+                      <Photo nom={m.id} alt="" largeur={1000} hauteur={750} sizes="(min-width: 768px) 32vw, 60vw" className={`aspect-[4/3] w-full rounded-xl ${choisi ? "outline-4 outline-offset-2 outline-prune" : ""}`} />
+                      <h3 className="mt-4 text-2xl leading-tight font-bold">{m.nom}</h3>
+                      <p className="mt-1 mb-4">
+                        {m.quartier}, ouvert de {m.horaires.replace(/(\d) h/g, "$1\u00a0h").replace(" à ", " à\u00a0")}
+                        <br />
+                        Commande prête en <strong>{m.delai.replaceAll(" ", "\u00a0")}</strong>
+                      </p>
+                      <button
+                        type="button"
+                        aria-pressed={choisi}
+                        aria-label={`${choisi ? "Magasin choisi" : "Choisir"} : ${m.nom}`}
+                        onClick={() => choisir(m)}
+                        className={`bouton mt-auto w-full ring-2 ring-prune ring-inset ${choisi ? "bg-prune text-white" : "bg-white text-prune hover:bg-prune hover:text-white"}`}
+                      >
+                        {choisi ? <><Coche />Magasin choisi</> : "Choisir"}
+                      </button>
                     </li>
                   );
                 })}
@@ -241,30 +258,28 @@ export function Accueil() {
             </section>
 
             {/* Produits */}
-            <section id="produits" className="bande bg-prune py-14 text-creme md:py-24">
-              <h2 className="titre text-safran">Produits du quotidien</h2>
-              <p className="mt-3 text-lg">
+            <section id="produits" className="bande py-12 md:py-20">
+              <h2 className="titre">Produits du quotidien</h2>
+              <p className="mt-2 text-lg">
                 {magasin ? `Retrait chez ${magasin.nom}, ${magasin.quartier}.` : "Remplis ton panier, tu choisiras le magasin ensuite."}
               </p>
-              <div className="mt-7 grid grid-cols-2 gap-3 md:mt-12 md:grid-cols-4 md:gap-5">
-                {produits.map((p, i) => carte(p, i === 0))}
-              </div>
+              <div className={`mt-6 md:mt-9 ${grille}`}>{produits.map((p, i) => carte(p, i === 0))}</div>
             </section>
 
             {/* Étapes */}
-            <section className="bande py-14 md:py-24">
+            <section className="bande sur-sombre bg-prune py-12 text-white md:py-20">
               <h2 className="titre">Comment ça marche</h2>
-              <ol className="mt-6 grid gap-4 md:mt-8 md:grid-cols-3 md:gap-8">
+              <ol className="mt-6 grid gap-7 md:mt-9 md:grid-cols-3 md:gap-6">
                 {[
                   { image: "choisir", t: "Choisir", d: "Un magasin près de toi ou de ton proche, puis les produits." },
                   { image: "payer", t: "Payer", d: "Par Orange Money, MTN MoMo ou carte bancaire." },
                   { image: "recuperer", t: "Récupérer", d: "Au magasin, avec le code reçu quand la commande est prête." },
                 ].map(({ image, t, d }, i) => (
-                  <li key={t} className="grid grid-cols-[46%_1fr] items-center gap-4 md:block">
-                    <Image3D nom={image} largeur={900} hauteur={900} className="w-full" />
-                    <div className="md:mt-2">
-                      <h3 className="text-[1.75rem] leading-tight font-black md:text-4xl">{i + 1}. {t}</h3>
-                      <p className="mt-1.5 max-w-xs text-lg leading-snug">{d}</p>
+                  <li key={t} className="grid grid-cols-[8.5rem_1fr] items-center gap-5 md:block">
+                    <Photo nom={image} alt="" largeur={1000} hauteur={1000} sizes="(min-width: 768px) 32vw, 9rem" className="aspect-square w-full rounded-xl md:aspect-[5/4]" />
+                    <div className="md:mt-5">
+                      <h3 className="text-2xl leading-tight font-bold">{i + 1}. {t}</h3>
+                      <p className="mt-1.5 max-w-sm text-lg leading-snug">{d}</p>
                     </div>
                   </li>
                 ))}
@@ -272,50 +287,50 @@ export function Accueil() {
             </section>
 
             {/* Frais */}
-            <section className="sur-clair bande bg-safran py-14 md:py-20">
+            <section className="bande py-12 md:py-20">
               <h2 className="titre">Les frais, dès maintenant</h2>
-              <div className="mt-8 grid gap-9 md:mt-12 md:grid-cols-2 md:gap-12">
-                <div>
-                  <p className="font-titre text-7xl leading-none font-black tracking-tight md:text-9xl">0&nbsp;FCFA</p>
-                  <p className="mt-3 max-w-md text-lg"><strong>Tu paies depuis le Cameroun.</strong> Le prix du magasin, rien de plus.</p>
+              <dl className="mt-6 divide-y divide-texte/20 border-y border-texte/20 md:mt-9">
+                <div className="grid gap-x-8 gap-y-1 py-6 md:grid-cols-[1fr_auto] md:items-center">
+                  <dt className="text-xl font-bold">Tu paies depuis le Cameroun</dt>
+                  <dd className="row-span-2 text-5xl font-extrabold tracking-tight md:text-6xl">0&nbsp;FCFA</dd>
+                  <dd className="text-lg">Le prix du magasin, rien de plus.</dd>
                 </div>
-                <div>
-                  <p className="font-titre text-7xl leading-none font-black tracking-tight md:text-9xl">{config.fraisFranceEuros}&nbsp;€</p>
-                  <p className="mt-3 max-w-md text-lg">
-                    <strong>Tu paies depuis la France.</strong> Pour {fcfa(10000)} de courses, tu paies {euros(enEuros(10000))} + {euros(config.fraisFranceEuros)}, soit {euros(enEuros(10000) + config.fraisFranceEuros)}.
-                  </p>
+                <div className="grid gap-x-8 gap-y-1 py-6 md:grid-cols-[1fr_auto] md:items-center">
+                  <dt className="text-xl font-bold">Tu paies depuis la France</dt>
+                  <dd className="row-span-2 text-5xl font-extrabold tracking-tight md:text-6xl">{config.fraisFranceEuros}&nbsp;€</dd>
+                  <dd className="text-lg">
+                    Pour {fcfa(10000)} de courses : {euros(enEuros(10000))} + {euros(config.fraisFranceEuros)}, soit {euros(enEuros(10000) + config.fraisFranceEuros)}.
+                  </dd>
                 </div>
-              </div>
+              </dl>
             </section>
 
             <Installer />
 
             {/* Partenaires */}
-            <section className="bande tissu py-10 text-creme md:py-16">
-              <div className="grid items-center gap-4 rounded-[2rem] bg-prune p-6 md:grid-cols-2 md:gap-10 md:rounded-[2.75rem] md:p-14">
-                <div>
-                  <h2 className="titre text-safran">Vous avez un magasin&nbsp;?</h2>
-                  <p className="mt-4 max-w-md text-lg">Recevez des commandes déjà payées. Sans abonnement : une commission seulement quand la commande est récupérée.</p>
-                  <button type="button" onClick={() => bientot("Devenir partenaire")} className="bouton mt-6 min-h-14 w-full bg-rose text-lg text-texte hover:bg-[#FFA6CA] sm:w-auto sm:px-10">Devenir partenaire</button>
-                </div>
-                <Image3D nom="ndolele" largeur={900} hauteur={818} className="-mb-2 w-full" />
+            <section className="sur-sombre grid bg-nuit text-white md:grid-cols-2">
+              <Photo nom="commercant" alt="Un commerçant souriant devant les rayons de sa boutique" largeur={1300} hauteur={1130} sizes="(min-width: 768px) 50vw, 60vw" className="aspect-[5/4] w-full md:aspect-auto md:h-full md:max-h-[36rem]" />
+              <div className="px-5 py-10 md:self-center md:px-14">
+                <h2 className="titre">Vous avez un magasin&nbsp;?</h2>
+                <p className="mt-3 max-w-md text-lg">Recevez des commandes déjà payées. Sans abonnement : une commission seulement quand la commande est récupérée.</p>
+                <button type="button" onClick={() => bientot("Devenir partenaire")} className="bouton mt-6 min-h-14 w-full bg-safran text-lg text-texte hover:bg-[#FFC248] sm:w-auto sm:px-10">Devenir partenaire</button>
               </div>
             </section>
           </>
         )}
       </main>
 
-      <footer className="bande bg-nuit pt-10 pb-[calc(2.5rem+env(safe-area-inset-bottom))] text-creme md:flex md:items-center md:justify-between">
-        <p className="font-titre text-4xl font-black">{config.nom}</p>
-        <nav aria-label="Pied de page" className="mt-4 -ml-3 grid grid-cols-2 md:mt-0 md:-mr-3 md:flex">
+      <footer className="bande pt-9 pb-[calc(2.25rem+env(safe-area-inset-bottom))] md:flex md:items-center md:justify-between">
+        <p className="font-logo text-3xl font-black text-prune">{config.nom}</p>
+        <nav aria-label="Pied de page" className="mt-3 -ml-3 grid grid-cols-2 md:mt-0 md:-mr-3 md:flex">
           {["Aide", "Contact", "Conditions", "Confidentialité"].map((l) => (
-            <button key={l} type="button" onClick={() => bientot(l)} className="min-h-12 rounded-lg px-3 text-left text-lg underline-offset-4 hover:underline">{l}</button>
+            <button key={l} type="button" onClick={() => bientot(l)} className="min-h-12 rounded-lg px-3 text-left underline-offset-4 hover:underline">{l}</button>
           ))}
         </nav>
       </footer>
 
       <div role="status" className="pointer-events-none fixed inset-x-4 bottom-[calc(1.25rem+env(safe-area-inset-bottom))] z-30 flex justify-center">
-        {message && <p className="rounded-3xl bg-texte px-6 py-3.5 text-center font-semibold text-creme shadow-lg ring-2 ring-safran">{message}</p>}
+        {message && <p className="rounded-xl bg-texte px-5 py-3.5 text-center font-semibold text-white shadow-lg ring-1 ring-white/30">{message}</p>}
       </div>
     </>
   );

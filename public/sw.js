@@ -1,5 +1,5 @@
 // Garde la page et ses fichiers sur le téléphone : KIVO s'ouvre vite, même avec une mauvaise connexion.
-const CACHE = "kivo-v2";
+const CACHE = "kivo-v3";
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.add("/")).then(() => self.skipWaiting()));

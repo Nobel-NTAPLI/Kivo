@@ -5,7 +5,7 @@ import { ServiceWorker } from "@/components/ServiceWorker";
 import { config, variablesCouleurs } from "@/config";
 import "./globals.css";
 
-const titre = localFont({ src: "../fonts/gabarito.woff2", weight: "400 900", variable: "--police-titre", display: "swap" });
+const titre = localFont({ src: "../fonts/gabarito.woff2", weight: "400 900", variable: "--police-logo", display: "swap" });
 const corps = localFont({ src: "../fonts/figtree.woff2", weight: "300 900", variable: "--police-corps", display: "swap" });
 
 export const metadata: Metadata = {
