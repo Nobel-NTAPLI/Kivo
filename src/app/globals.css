@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-vert: var(--c-vert);
+  --color-mangue: var(--c-mangue);
+  --color-blanc: var(--c-blanc);
+  --color-clair: var(--c-clair);
+  --color-texte: var(--c-texte);
+  --font-titre: var(--police-titre), system-ui, sans-serif;
+  --font-corps: var(--police-corps), system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--c-blanc);
+    color: var(--c-texte);
+    font-family: var(--font-corps);
+    overflow-x: clip;
+  }
+  h1, h2, h3 { font-family: var(--font-titre); text-wrap: balance; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--c-mangue); outline-offset: 3px; }
+  .sur-clair :focus-visible, .sur-mangue :focus-visible { outline-color: var(--c-vert); }
+  input[type="search"]::-webkit-search-cancel-button { display: none; }
+}
+
+@utility bande {
+  padding-inline: max(1.25rem, env(safe-area-inset-left), calc((100% - 76rem) / 2));
+}
+@utility bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0.625rem 1.5rem;
+  border-radius: 0.875rem;
+  font-weight: 700;
+  transition: background-color 0.15s, transform 0.1s;
+  &:active { transform: scale(0.97); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
