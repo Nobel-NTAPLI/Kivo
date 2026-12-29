@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { config } from "@/config";
-import { EcranAccueil } from "./Dessins";
+import { Image3D } from "./Image3D";
 
 /** Événement de Chrome et Edge, absent des types TypeScript. */
 type InviteInstallation = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: string }> };
@@ -37,11 +37,11 @@ export function Installer() {
   };
 
   return (
-    <section className="sur-clair bande grid items-end gap-x-12 overflow-hidden bg-clair pt-14 md:grid-cols-[1fr_24rem] md:pt-16">
-      <div className="md:self-center md:pb-16">
-        <h2 className="text-3xl leading-tight font-extrabold md:text-5xl">Garde {config.nom} sur ton téléphone</h2>
-        <p className="mt-3 max-w-md text-lg">Une icône sur ton écran d&apos;accueil, et tu ouvres {config.nom} quand tu veux. Rien à télécharger dans un store.</p>
-        <button type="button" onClick={installer} aria-expanded={invite ? undefined : aide} className="bouton mt-6 min-h-14 w-full bg-vert text-lg text-blanc hover:bg-[#0B3D26] sm:w-auto sm:px-8">
+    <section className="bande grid items-center gap-x-12 overflow-hidden bg-fuchsia pt-14 text-white md:grid-cols-2 md:pt-0">
+      <div className="md:py-20">
+        <h2 className="titre">Garde {config.nom} sur ton téléphone</h2>
+        <p className="mt-4 max-w-md text-lg">Une icône sur ton écran d&apos;accueil, et tu ouvres {config.nom} quand tu veux. Rien à télécharger dans un store.</p>
+        <button type="button" onClick={installer} aria-expanded={invite ? undefined : aide} className="bouton mt-6 min-h-14 w-full bg-safran text-lg text-texte hover:bg-[#FFC248] sm:w-auto sm:px-10">
           Ajouter à l&apos;écran d&apos;accueil
         </button>
         {aide && !invite && (
@@ -51,7 +51,7 @@ export function Installer() {
           </dl>
         )}
       </div>
-      <EcranAccueil nom={config.nom} className="mx-auto mt-8 block w-72 md:w-full" />
+      <Image3D nom="installer" largeur={900} hauteur={900} className="mx-auto -mb-16 w-[92%] max-w-xl md:-my-8 md:w-full" />
     </section>
   );
 }

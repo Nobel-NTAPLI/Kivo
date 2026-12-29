@@ -1,10 +1,13 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-vert: var(--c-vert);
-  --color-mangue: var(--c-mangue);
-  --color-blanc: var(--c-blanc);
-  --color-clair: var(--c-clair);
+  --color-prune: var(--c-prune);
+  --color-nuit: var(--c-nuit);
+  --color-safran: var(--c-safran);
+  --color-fuchsia: var(--c-fuchsia);
+  --color-rose: var(--c-rose);
+  --color-turquoise: var(--c-turquoise);
+  --color-creme: var(--c-creme);
   --color-texte: var(--c-texte);
   --font-titre: var(--police-titre), system-ui, sans-serif;
   --font-corps: var(--police-corps), system-ui, sans-serif;
@@ -18,20 +21,30 @@
     -webkit-text-size-adjust: 100%;
   }
   body {
-    background: var(--c-blanc);
+    background: var(--c-creme);
     color: var(--c-texte);
     font-family: var(--font-corps);
     overflow-x: clip;
   }
   h1, h2, h3 { font-family: var(--font-titre); text-wrap: balance; }
   button { cursor: pointer; }
-  :focus-visible { outline: 3px solid var(--c-mangue); outline-offset: 3px; }
-  .sur-clair :focus-visible, .sur-mangue :focus-visible { outline-color: var(--c-vert); }
+  :focus-visible { outline: 3px solid var(--c-safran); outline-offset: 3px; }
+  .sur-clair :focus-visible { outline-color: var(--c-prune); }
   input[type="search"]::-webkit-search-cancel-button { display: none; }
 }
 
 @utility bande {
   padding-inline: max(1.25rem, env(safe-area-inset-left), calc((100% - 76rem) / 2));
+}
+@utility titre {
+  font-size: clamp(2.375rem, 6vw, 4.5rem);
+  line-height: 1;
+  font-weight: 900;
+  letter-spacing: -0.025em;
+}
+@utility tissu {
+  background: var(--c-prune) url("/images/tissu-petit.webp") center / cover;
+  @media (min-width: 48rem) { background-image: url("/images/tissu.webp"); }
 }
 @utility bouton {
   display: inline-flex;
@@ -40,10 +53,20 @@
   gap: 0.5rem;
   min-height: 3rem;
   padding: 0.625rem 1.5rem;
-  border-radius: 0.875rem;
+  border-radius: 99px;
   font-weight: 700;
   transition: background-color 0.15s, transform 0.1s;
   &:active { transform: scale(0.97); }
+}
+
+/* Ouverture : les produits tombent sur le tissu l'un après l'autre. */
+@keyframes poser {
+  from { opacity: 0; transform: translateY(-3rem) rotate(calc(var(--r) + 14deg)) scale(1.5); }
+  70% { opacity: 1; transform: rotate(calc(var(--r) - 2deg)) scale(0.97); }
+}
+@utility pose {
+  transform: rotate(var(--r));
+  animation: poser 0.6s cubic-bezier(0.3, 0.7, 0.3, 1) calc(var(--n) * 75ms + 100ms) backwards;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -11,7 +11,7 @@ npm run build    # version finale
 - `src/config.ts` : nom, couleurs, taux de change, frais
 - `src/donnees.ts` : magasins et produits d'exemple
 - `src/components/Accueil.tsx` : page d'accueil
-- `src/components/Dessins.tsx` : illustrations provisoires, à remplacer par des photos
+- `public/images/` : rendus 3D (Blender), en 900 px et 450 px de large
 - `src/app/manifest.ts` et `public/sw.js` : installation sur l'écran d'accueil et ouverture hors ligne
 
 L'installation demande une adresse en HTTPS (ou `localhost`), avec la version finale (`npm run build && npm start`).
