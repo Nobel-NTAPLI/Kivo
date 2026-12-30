@@ -12,6 +12,10 @@ npm run build    # version finale
 - `src/donnees.ts` : magasins et produits d'exemple
 - `src/components/Accueil.tsx` : page d'accueil, on y choisit son magasin
 - `src/components/PageMagasin.tsx` : page d'un magasin (`/magasin/soleya`), ses produits et ses prix
+- `src/commandes.ts` : commandes, comptes et réglages des magasins, gardés dans le navigateur
+- `src/components/PageRetrait.tsx`, `PagePaiement.tsx`, `PageSuivi.tsx` : de la commande au code de retrait
+- `src/components/EspaceMagasin.tsx`, `ProduitsMagasin.tsx` : côté magasin (`/espace-magasin`)
+- `src/components/Administration.tsx` : côté équipe (`/admin`)
 - `src/components/Etat.tsx` : panier (un seul magasin à la fois), gardé sur le téléphone
 - `public/images/` : photos en deux tailles, voir « Photos »
 - `src/app/manifest.ts` et `public/sw.js` : installation sur l'écran d'accueil et ouverture hors ligne

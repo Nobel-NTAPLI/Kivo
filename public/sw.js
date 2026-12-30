@@ -1,8 +1,14 @@
 // Garde la page et ses fichiers sur le téléphone : KIVO s'ouvre vite, même avec une mauvaise connexion.
-const CACHE = "kivo-v4";
+const CACHE = "kivo-v5";
+const PAGES = [
+  "/", "/magasin/soleya", "/magasin/ndolele", "/magasin/kamoa",
+  "/retrait", "/paiement", "/suivi", "/connexion", "/compte",
+  "/espace-magasin", "/espace-magasin/produits", "/admin",
+  "/partenaires", "/aide", "/contact", "/conditions", "/confidentialite",
+];
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(["/", "/magasin/soleya", "/magasin/ndolele", "/magasin/kamoa"])).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(PAGES)).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", (e) => {
@@ -28,7 +34,7 @@ self.addEventListener("fetch", (e) => {
 
   if (request.mode === "navigate") {
     // Réseau d'abord, copie enregistrée si la connexion manque.
-    e.respondWith(fetch(request).then(garder).catch(async () => (await caches.match(request)) || caches.match("/")));
+    e.respondWith(fetch(request).then(garder).catch(async () => (await caches.match(request, { ignoreSearch: true })) || caches.match("/")));
   } else if (url.pathname.startsWith("/_next/static/")) {
     // Ces fichiers changent de nom à chaque version : la copie suffit.
     e.respondWith(caches.match(request).then((copie) => copie || fetch(request).then(garder)));

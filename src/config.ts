@@ -14,6 +14,10 @@ export const config = {
   },
   fcfaParEuro: 655.957,
   fraisFranceEuros: 3,
+  /** Part prise au magasin sur chaque commande récupérée. */
+  commission: 0.05,
+  /** Temps pendant lequel le magasin garde une commande prête, en heures. */
+  gardeHeures: 48,
 } as const;
 
 /** Les couleurs deviennent des variables CSS, reprises par Tailwind dans globals.css. */

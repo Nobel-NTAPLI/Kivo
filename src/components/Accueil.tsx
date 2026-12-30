@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { config } from "@/config";
 import { magasins } from "@/donnees";
-import { enEuros, euros, fcfa, heures } from "@/format";
+import { duree, enEuros, euros, fcfa, horaires } from "@/format";
 import { ChoixMode } from "./ChoixMode";
 import { useEtat } from "./Etat";
 import { Installer } from "./Installer";
@@ -11,7 +11,7 @@ import { Recu, TicketRetrait } from "./Papiers";
 import { Photo } from "./Photo";
 
 export function Accueil() {
-  const { mode, magasin, nombre, bientot } = useEtat();
+  const { mode, magasin, nombre } = useEtat();
   const enProche = mode === "proche";
 
   return (
@@ -60,7 +60,7 @@ export function Accueil() {
               <div className="relative overflow-hidden">
                 <Photo nom={m.id} alt="" largeur={1000} hauteur={750} sizes="(min-width: 768px) 32vw, 60vw" className="aspect-[3/2] w-full transition-transform duration-500 group-hover:scale-105 md:aspect-[4/3]" />
                 <p className="absolute bottom-0 left-0 rounded-tr-xl bg-prune px-4 py-2.5 leading-none text-white">
-                  Prêt en <strong className="text-xl">{m.delai.replaceAll(" ", "\u00a0")}</strong>
+                  Prêt en <strong className="text-xl">{duree(m.preparation)}</strong>
                 </p>
               </div>
               <div className="flex flex-1 flex-col p-5">
@@ -68,7 +68,7 @@ export function Accueil() {
                   {/* Le lien couvre toute la carte. */}
                   <Link href={`/magasin/${m.id}`} className="outline-none after:absolute after:inset-0">{m.nom}</Link>
                 </h3>
-                <p className="mt-1.5 mb-5">{m.quartier}, ouvert de {heures(m.horaires)}</p>
+                <p className="mt-1.5 mb-5">{m.quartier}, ouvert de {horaires(m)}</p>
                 <span aria-hidden="true" className="bouton mt-auto w-full bg-safran text-texte group-hover:bg-prune group-hover:text-white">
                   {m.id === magasin?.id ? `Continuer mes courses (${nombre})` : "Voir les produits"}
                 </span>
@@ -122,7 +122,7 @@ export function Accueil() {
         <div className="px-5 py-10 md:self-center md:px-14">
           <h2 className="titre">Vous avez un magasin&nbsp;?</h2>
           <p className="mt-3 max-w-md leading-normal text-white/90 md:text-lg">Recevez des commandes déjà payées. Sans abonnement : une commission seulement quand la commande est récupérée.</p>
-          <button type="button" onClick={() => bientot("Devenir partenaire")} className="bouton mt-6 min-h-14 w-full bg-safran text-lg text-texte hover:bg-[#FFC248] sm:w-auto sm:px-10">Devenir partenaire</button>
+          <Link href="/partenaires" className="bouton mt-6 min-h-14 w-full bg-safran text-lg text-texte hover:bg-[#FFC248] sm:w-auto sm:px-10">Devenir partenaire</Link>
         </div>
       </section>
     </main>

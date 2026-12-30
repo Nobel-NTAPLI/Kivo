@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { useAjustements } from "@/commandes";
 import { produitsDe, rayons, trouverMagasin, type Rayon } from "@/donnees";
-import { enEuros as convertir, euros, fcfa, heures, sansAccents } from "@/format";
+import { duree, enEuros as convertir, euros, fcfa, horaires, sansAccents } from "@/format";
 import { CarteProduit } from "./CarteProduit";
 import { ChoixMode } from "./ChoixMode";
 import { useEtat } from "./Etat";
@@ -12,6 +13,7 @@ import { Photo } from "./Photo";
 
 export function PageMagasin({ id }: { id: string }) {
   const { mode, magasin: magasinPanier, lignes, nombre, total, changer, setPanierOuvert } = useEtat();
+  const ajustements = useAjustements();
   const [rayon, setRayon] = useState<Rayon | null>(null);
   const [recherche, setRecherche] = useState("");
 
@@ -19,7 +21,7 @@ export function PageMagasin({ id }: { id: string }) {
   if (!m) return null;
 
   const mots = sansAccents(recherche).split(/\s+/).filter(Boolean);
-  const visibles = produitsDe(m).filter((p) => {
+  const visibles = produitsDe(m, ajustements[m.id]).filter((p) => {
     const texte = sansAccents(`${p.nom} ${p.format} ${p.rayon} ${p.motsCles}`);
     return (!rayon || p.rayon === rayon) && mots.every((x) => texte.includes(x));
   });
@@ -36,12 +38,12 @@ export function PageMagasin({ id }: { id: string }) {
       <section className="grid bg-safran md:grid-cols-[1.08fr_1fr]">
         <div className="relative h-44 md:order-2 md:h-auto md:min-h-[24rem]">
           <Photo nom={m.id} alt="" largeur={1000} hauteur={750} sizes="(min-width: 768px) 50vw, 60vw" prioritaire className="absolute inset-0 size-full" />
-          <p className="absolute bottom-0 left-0 rounded-tr-xl bg-prune px-5 py-3 leading-none text-white">Prêt en <strong className="text-2xl">{m.delai.replaceAll(" ", "\u00a0")}</strong></p>
+          <p className="absolute bottom-0 left-0 rounded-tr-xl bg-prune px-5 py-3 leading-none text-white">Prêt en <strong className="text-2xl">{duree(m.preparation)}</strong></p>
         </div>
         <div className="px-5 pt-3 pb-7 md:self-center md:py-10 md:pr-16 md:pl-[max(1.25rem,calc((100vw-76rem)/2))]">
           <Link href="/#magasins" className="-ml-1 inline-flex min-h-11 items-center gap-1.5 font-bold text-prune underline-offset-4 hover:underline"><Retour />Tous les magasins</Link>
           <h1 className="mt-1 text-[clamp(2rem,10vw,3.5rem)] leading-[1.06] font-extrabold tracking-[-0.025em] text-prune md:text-[clamp(3.25rem,5.4vw,5.25rem)] md:leading-none">{m.nom}</h1>
-          <p className="mt-2 md:mt-3 md:text-lg">{m.quartier}, ouvert de {heures(m.horaires)}</p>
+          <p className="mt-2 md:mt-3 md:text-lg">{m.quartier}, ouvert de {horaires(m)}</p>
           <ChoixMode className="mt-5 max-w-md" />
         </div>
       </section>
@@ -83,7 +85,7 @@ export function PageMagasin({ id }: { id: string }) {
                 <ul className="mt-5 grid grid-cols-2 gap-x-4 gap-y-9 md:mt-7 md:grid-cols-3 md:gap-x-6 lg:grid-cols-5">
                   {produits.map((p) => (
                     <li key={p.id}>
-                      <CarteProduit produit={p} quantite={(ici && lignes.find((l) => l.id === p.id)?.quantite) || 0} enEuros={mode === "proche"} changer={(d) => changer(m, p.id, d)} />
+                      <CarteProduit lien={`/magasin/${m.id}/${p.id}`} produit={p} quantite={(ici && lignes.find((l) => l.id === p.id)?.quantite) || 0} enEuros={mode === "proche"} changer={(d) => changer(m, p.id, d)} />
                     </li>
                   ))}
                 </ul>

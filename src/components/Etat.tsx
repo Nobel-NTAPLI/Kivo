@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { useAjustements } from "@/commandes";
 import { produitsDe, trouverMagasin, type Magasin, type Produit, type ProduitId } from "@/donnees";
 
 export type Mode = "moi" | "proche";
@@ -20,7 +21,7 @@ function relire(): { mode: Mode; panier: Panier } | null {
     const quantites: Quantites = {};
     for (const p of magasin ? produitsDe(magasin) : []) {
       const q = m.panier.quantites?.[p.id];
-      if (!p.epuise && Number.isInteger(q) && q > 0 && q <= 99) quantites[p.id] = q;
+      if (Number.isInteger(q) && q > 0 && q <= 99) quantites[p.id] = q;
     }
     return {
       mode: m.mode === "proche" ? "proche" : "moi",
@@ -39,6 +40,7 @@ function useValeur() {
   /** Ajout en attente : le panier contient déjà les produits d'un autre magasin. */
   const [conflit, setConflit] = useState<{ magasin: Magasin; id: ProduitId } | null>(null);
   const [relu, setRelu] = useState(false);
+  const ajustements = useAjustements();
   const minuteur = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   useEffect(() => {
@@ -60,22 +62,25 @@ function useValeur() {
     }
   }, [relu, mode, panier]);
 
-  const bientot = (page: string) => {
+  const annoncer = (texte: string) => {
     clearTimeout(minuteur.current);
-    setMessage(`${page} : bientôt disponible`);
+    setMessage(texte);
     minuteur.current = setTimeout(() => setMessage(""), 3500);
   };
 
-  const magasin = trouverMagasin(panier.magasinId);
-  const lignes: Ligne[] = magasin
-    ? produitsDe(magasin).flatMap((p) => (panier.quantites[p.id] ? [{ ...p, quantite: panier.quantites[p.id]! }] : []))
+  const choisi = trouverMagasin(panier.magasinId);
+  const demandes: Ligne[] = choisi
+    ? produitsDe(choisi, ajustements[choisi.id]).flatMap((p) => (panier.quantites[p.id] ? [{ ...p, quantite: panier.quantites[p.id]! }] : []))
     : [];
+  const lignes = demandes.filter((l) => !l.epuise);
+  const magasin = lignes.length ? choisi : undefined;
 
   const changer = (m: Magasin, id: ProduitId, delta: number) => {
     if (magasin && magasin.id !== m.id) return setConflit({ magasin: m, id });
     setPanier((avant) => {
-      const q = Math.min(99, Math.max(0, (avant.quantites[id] ?? 0) + delta));
-      const { [id]: _, ...reste } = avant.quantites;
+      const garde = avant.magasinId === m.id ? avant.quantites : {};
+      const q = Math.min(99, Math.max(0, (garde[id] ?? 0) + delta));
+      const { [id]: _, ...reste } = garde;
       const quantites = q ? { ...reste, [id]: q } : reste;
       return Object.keys(quantites).length ? { magasinId: m.id, quantites } : VIDE;
     });
@@ -87,10 +92,14 @@ function useValeur() {
   };
 
   return {
-    mode, setMode, message, bientot, changer, conflit, repondreConflit, panierOuvert, setPanierOuvert,
+    mode, setMode, message, annoncer, changer, relu,
+    vider: () => setPanier(VIDE),
+    conflit, repondreConflit, panierOuvert, setPanierOuvert,
     /** Magasin du panier, absent quand le panier est vide. */
     magasin,
     lignes,
+    /** Produits du panier devenus indisponibles : ils ne sont plus comptés. */
+    retires: demandes.filter((l) => l.epuise),
     nombre: lignes.reduce((a, l) => a + l.quantite, 0),
     total: lignes.reduce((a, l) => a + l.quantite * l.prix, 0),
   };

@@ -1,5 +1,7 @@
 type Props = {
   nom: string;
+  /** Photo ajoutée par le magasin, à la place du fichier. */
+  src?: string;
   alt: string;
   /** Largeur du grand fichier, en pixels. Le petit fait la moitié. */
   largeur: number;
@@ -12,12 +14,12 @@ type Props = {
 };
 
 /** Photo déjà optimisée dans public/images, chargée à l'approche. */
-export function Photo({ nom, alt, largeur, hauteur, sizes, prioritaire, className }: Props) {
+export function Photo({ nom, src, alt, largeur, hauteur, sizes, prioritaire, className }: Props) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      src={`/images/${nom}.webp`}
-      srcSet={`/images/${nom}-petit.webp ${largeur / 2}w, /images/${nom}.webp ${largeur}w`}
+      src={src ?? `/images/${nom}.webp`}
+      srcSet={src ? undefined : `/images/${nom}-petit.webp ${largeur / 2}w, /images/${nom}.webp ${largeur}w`}
       sizes={sizes}
       width={largeur}
       height={hauteur}
