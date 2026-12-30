@@ -11,3 +11,4 @@ export const Croix = () => <Icone><path d="m6 6 12 12M18 6 6 18" /></Icone>;
 export const Plus = () => <Icone><path d="M12 5v14M5 12h14" /></Icone>;
 export const Moins = () => <Icone><path d="M5 12h14" /></Icone>;
 export const Coche = () => <Icone><path d="m5 12.500 4.500 4.500L19 7.500" /></Icone>;
+export const Retour = () => <Icone><path d="M19 12H5m6-6-6 6 6 6" /></Icone>;

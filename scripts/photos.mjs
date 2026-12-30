@@ -7,6 +7,8 @@ const formats = {
   "hero-moi": [1500, 1339], "hero-proche": [1500, 1339],
   soleya: [1000, 750], ndolele: [1000, 750], kamoa: [1000, 750],
   riz: [800, 800], huile: [800, 800], lait: [800, 800], savon: [800, 800], pates: [800, 800],
+  farine: [800, 800], sucre: [800, 800], sardines: [800, 800], sel: [800, 800],
+  cafe: [800, 800], biscuits: [800, 800], papier: [800, 800], dentifrice: [800, 800],
   choisir: [1000, 1000], payer: [1000, 1000], recuperer: [1000, 1000],
   commercant: [1300, 1130],
 };

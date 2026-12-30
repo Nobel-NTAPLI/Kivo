@@ -13,3 +13,6 @@ export const enEuros = (montantFcfa: number) => Math.round((montantFcfa / config
 /** « Bebe » trouve « bébé ». */
 export const sansAccents = (s: string) =>
   s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+
+/** Empêche « 8 h à 21 h » de se couper en fin de ligne. */
+export const heures = (texte: string) => texte.replace(/(\d) h/g, "$1\u00a0h").replace(" à ", " à\u00a0");

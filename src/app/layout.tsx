@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import type { CSSProperties } from "react";
+import { Cadre } from "@/components/Cadre";
 import { ServiceWorker } from "@/components/ServiceWorker";
 import { config, variablesCouleurs } from "@/config";
 import "./globals.css";
@@ -20,9 +21,9 @@ export const viewport: Viewport = { themeColor: config.couleurs.prune, width: "d
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr" className={`${titre.variable} ${corps.variable}`} style={variablesCouleurs as CSSProperties}>
+    <html lang="fr" data-scroll-behavior="smooth" className={`${titre.variable} ${corps.variable}`} style={variablesCouleurs as CSSProperties}>
       <body>
-        {children}
+        <Cadre>{children}</Cadre>
         <ServiceWorker />
       </body>
     </html>

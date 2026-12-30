@@ -24,6 +24,8 @@
     font-family: var(--font-corps);
     overflow-x: clip;
   }
+  /* La page ne défile pas derrière une fenêtre ouverte. */
+  html:has(dialog[open]) { overflow: hidden; }
   h1, h2, h3 { text-wrap: balance; }
   button { cursor: pointer; }
   :focus-visible { outline: 3px solid var(--c-safran); outline-offset: 3px; }
@@ -40,6 +42,10 @@
   line-height: 1;
   font-weight: 900;
   letter-spacing: -0.04em;
+}
+@utility defile {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
 }
 /* Bord dentelé d'un reçu déchiré. */
 @utility dentele {

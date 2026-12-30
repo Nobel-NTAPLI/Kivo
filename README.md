@@ -10,7 +10,9 @@ npm run build    # version finale
 
 - `src/config.ts` : nom, couleurs, taux de change, frais
 - `src/donnees.ts` : magasins et produits d'exemple
-- `src/components/Accueil.tsx` : page d'accueil
+- `src/components/Accueil.tsx` : page d'accueil, on y choisit son magasin
+- `src/components/PageMagasin.tsx` : page d'un magasin (`/magasin/soleya`), ses produits et ses prix
+- `src/components/Etat.tsx` : panier (un seul magasin à la fois), gardé sur le téléphone
 - `public/images/` : photos en deux tailles, voir « Photos »
 - `src/app/manifest.ts` et `public/sw.js` : installation sur l'écran d'accueil et ouverture hors ligne
 
@@ -31,6 +33,14 @@ Photos Pexels, utilisables sans crédit obligatoire selon la [licence Pexels](ht
 - `lait` : https://www.pexels.com/photo/12625114/
 - `savon` : https://www.pexels.com/photo/7615872/
 - `pates` : https://www.pexels.com/photo/4039704/
+- `farine` : https://www.pexels.com/photo/17236203/
+- `sucre` : https://www.pexels.com/photo/2523659/
+- `sardines` : https://www.pexels.com/photo/13499754/
+- `sel` : https://www.pexels.com/photo/6690894/
+- `cafe` : https://www.pexels.com/photo/35797060/
+- `biscuits` : https://www.pexels.com/photo/4110541/
+- `papier` : https://www.pexels.com/photo/3958197/
+- `dentifrice` : https://www.pexels.com/photo/4465127/
 - `choisir` : https://www.pexels.com/photo/27398372/
 - `payer` : https://www.pexels.com/photo/4560063/
 - `recuperer` : https://www.pexels.com/photo/13432287/

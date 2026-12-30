@@ -1,8 +1,8 @@
 // Garde la page et ses fichiers sur le téléphone : KIVO s'ouvre vite, même avec une mauvaise connexion.
-const CACHE = "kivo-v3";
+const CACHE = "kivo-v4";
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.add("/")).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(["/", "/magasin/soleya", "/magasin/ndolele", "/magasin/kamoa"])).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", (e) => {
