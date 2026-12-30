@@ -12,6 +12,7 @@ Next.js 16 (App Router), React 19, TypeScript, Tailwind 4. Site installable (PWA
 - `src/config.ts` : nom, couleurs, taux de change, frais.
 - `src/components/Etat.tsx` : panier et mode, gardés dans `localStorage`.
 - `src/components/Cadre.tsx` : en-tête, pied de page, panier, messages.
+- `src/components/Logo.tsx` : logo de Nobel, à ne pas redessiner. `clair` pour un fond sombre.
 - `public/sw.js` : ouverture hors ligne. Ajouter les nouvelles pages à la liste et changer le numéro de `CACHE`.
 
 ## Parcours décidé

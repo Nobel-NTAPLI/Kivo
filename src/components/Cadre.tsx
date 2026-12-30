@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import { config } from "@/config";
 import { Etat, useEtat } from "./Etat";
 import { Compte, Panier } from "./Icones";
+import { Logo } from "./Logo";
 import { ConflitMagasin, PanierOuvert } from "./PanierOuvert";
 
 /** Ce que toutes les pages partagent : en-tête, pied de page, panier et messages. */
@@ -19,7 +20,7 @@ function Contenu({ children }: { children: ReactNode }) {
       <p className="bg-prune px-4 py-1.5 text-center text-sm text-white">Démo : magasins et prix fictifs, photos d&apos;illustration</p>
 
       <header className="bande sticky top-0 z-20 flex h-16 items-center gap-2 border-b border-texte/10 bg-white md:h-20 md:gap-8">
-        <Link href="/" className="flex h-11 items-center font-logo text-[2rem] font-black tracking-tight text-prune" aria-label={`${config.nom}, accueil`}>{config.nom}</Link>
+        <Link href="/" className="flex h-11 shrink-0 items-center" aria-label={`${config.nom}, accueil`}><Logo className="h-10 w-auto md:h-12" /></Link>
         <Link href="/#magasins" className="hidden min-h-11 items-center rounded-lg px-3 font-semibold hover:bg-sable md:flex">Magasins</Link>
         <div className="ml-auto flex items-center gap-1 md:gap-3">
           <button type="button" onClick={() => bientot("Connexion")} className="flex h-11 min-w-11 items-center justify-center gap-2 rounded-lg px-2.5 font-semibold hover:bg-sable">
@@ -40,7 +41,7 @@ function Contenu({ children }: { children: ReactNode }) {
       {children}
 
       <footer className="bande pt-9 pb-[calc(2.25rem+env(safe-area-inset-bottom))] md:flex md:items-center md:justify-between">
-        <p className="font-logo text-3xl font-black text-prune">{config.nom}</p>
+        <Logo className="h-11 w-auto" />
         <nav aria-label="Pied de page" className="mt-3 -ml-3 grid grid-cols-2 md:mt-0 md:-mr-3 md:flex">
           {["Aide", "Contact", "Conditions", "Confidentialité"].map((l) => (
             <button key={l} type="button" onClick={() => bientot(l)} className="min-h-12 rounded-lg px-3 text-left underline-offset-4 hover:underline">{l}</button>
