@@ -10,12 +10,12 @@ export function CarteProduit({ produit: p, quantite, enEuros, changer }: Props) 
   return (
     <article className="flex h-full flex-col">
       <Photo nom={p.id} alt="" largeur={800} hauteur={800} sizes="(min-width: 1024px) 18vw, (min-width: 768px) 30vw, 34vw" className={`aspect-square w-full rounded-xl ${p.epuise ? "opacity-50 grayscale" : ""}`} />
-      <h3 className="mt-3 text-lg leading-tight font-bold">{p.nom}</h3>
-      <p className="mb-2 text-texte/75">{p.format.replace(/(\d) /g, "$1\u00a0")}</p>
+      <h3 className="mt-3 leading-tight font-semibold md:text-lg">{p.nom}</h3>
+      <p className="mb-2.5 text-sm text-texte/75 md:text-base">{p.format.replace(/(\d) /g, "$1\u00a0")}</p>
       {/* Étiquette de rayon */}
-      <div className="mt-auto mb-3 rounded-md bg-safran px-3 pt-2 pb-2.5 leading-none text-texte">
-        <p className="text-[1.75rem] font-black tracking-[-0.04em] whitespace-nowrap">
-          {fcfa(p.prix).replace(/\D+$/, "")} <span className="text-sm font-bold tracking-normal">FCFA</span>
+      <div className="mt-auto mb-3 w-fit rounded-md bg-safran px-2.5 py-2 md:w-auto md:px-3 md:pb-2.5 leading-none text-texte">
+        <p className="text-[1.375rem] font-extrabold tracking-[-0.02em] whitespace-nowrap md:text-[1.75rem]">
+          {fcfa(p.prix).replace(/\D+$/, "")} <span className="text-xs font-semibold tracking-normal md:text-sm">FCFA</span>
         </p>
         {enEuros && <p className="mt-1.5 border-t border-texte/30 pt-1.5 font-bold">{euros(convertir(p.prix))}</p>}
       </div>

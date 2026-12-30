@@ -36,24 +36,24 @@ export function Accueil() {
           ))}
           <TicketRetrait pour={enProche ? "ton proche" : "toi"} className="absolute right-4 -bottom-6 md:right-auto md:bottom-12 md:-left-16" />
         </div>
-        <div className="px-5 pt-10 pb-8 md:self-center md:py-14 md:pr-24 md:pl-[max(1.25rem,calc((100vw-76rem)/2))]">
-          <h1 className="text-[clamp(2.625rem,12.2vw,4rem)] leading-[0.95] font-black tracking-[-0.045em] text-prune md:text-[clamp(3.25rem,6vw,6rem)]">
+        <div className="px-5 pt-12 pb-10 md:self-center md:py-14 md:pr-24 md:pl-[max(1.25rem,calc((100vw-76rem)/2))]">
+          <h1 className="text-[clamp(2rem,10vw,3.5rem)] leading-[1.06] font-extrabold tracking-[-0.025em] text-prune md:text-[clamp(3.25rem,6vw,6rem)] md:leading-none">
             Tes courses sont prêtes. Il reste à les récupérer.
           </h1>
-          <ChoixMode className="mt-6 max-w-md md:mt-8" />
-          <p className="mt-4 min-h-[2.8em] max-w-md text-lg leading-snug font-medium" aria-live="polite">
+          <ChoixMode className="mt-7 max-w-md md:mt-8" />
+          <p className="mt-5 min-h-[3em] max-w-md leading-normal md:text-lg" aria-live="polite">
             {enProche
-              ? "Tu paies d'où tu es. Ton proche montre le code au magasin et repart avec les courses."
-              : `Tu commandes à ${config.ville}, tu montres ton code au magasin, tu repars avec tes courses.`}
+              ? "Tu paies d'où tu es, ton proche récupère les courses avec le code."
+              : `Tu commandes en ligne, puis tu montres ton code au magasin, à ${config.ville}.`}
           </p>
-          <a href="#magasins" className="bouton mt-4 min-h-14 w-full max-w-md bg-fuchsia text-lg text-white hover:bg-prune">Choisir un magasin</a>
+          <a href="#magasins" className="bouton mt-5 min-h-14 w-full max-w-md bg-fuchsia text-lg text-white hover:bg-prune">Choisir un magasin</a>
         </div>
       </section>
 
       {/* Magasins */}
       <section id="magasins" className="bande bg-sable py-12 md:py-20">
         <h2 className="titre">Choisis ton magasin</h2>
-        <p className="mt-2 text-lg">Chaque magasin a ses produits et ses prix.</p>
+        <p className="mt-3 md:text-lg">Chaque magasin a ses produits et ses prix.</p>
         <ul className="mt-6 grid gap-6 md:mt-9 md:grid-cols-3">
           {magasins.map((m) => (
             <li key={m.id} className="group relative flex flex-col overflow-hidden rounded-xl bg-white has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-fuchsia">
@@ -64,11 +64,11 @@ export function Accueil() {
                 </p>
               </div>
               <div className="flex flex-1 flex-col p-5">
-                <h3 className="text-[1.75rem] leading-none font-black tracking-[-0.03em] text-prune">
+                <h3 className="text-2xl leading-tight font-extrabold tracking-[-0.02em] text-prune md:text-[1.75rem]">
                   {/* Le lien couvre toute la carte. */}
                   <Link href={`/magasin/${m.id}`} className="outline-none after:absolute after:inset-0">{m.nom}</Link>
                 </h3>
-                <p className="mt-2.5 mb-5">{m.quartier}, ouvert de {heures(m.horaires)}</p>
+                <p className="mt-1.5 mb-5">{m.quartier}, ouvert de {heures(m.horaires)}</p>
                 <span aria-hidden="true" className="bouton mt-auto w-full bg-safran text-texte group-hover:bg-prune group-hover:text-white">
                   {m.id === magasin?.id ? `Continuer mes courses (${nombre})` : "Voir les produits"}
                 </span>
@@ -87,11 +87,11 @@ export function Accueil() {
             { image: "payer", t: "Payer", d: "Par Orange Money, MTN MoMo ou carte bancaire." },
             { image: "recuperer", t: "Récupérer", d: "Au magasin, avec le code reçu quand la commande est prête." },
           ].map(({ image, t, d }, i) => (
-            <li key={t} className="grid grid-cols-[8.5rem_1fr] items-center gap-5 md:block">
+            <li key={t} className="grid grid-cols-[min(8.5rem,34%)_1fr] items-center gap-5 md:block">
               <Photo nom={image} alt="" largeur={1000} hauteur={1000} sizes="(min-width: 768px) 32vw, 9rem" className="aspect-square w-full rounded-xl md:aspect-[5/4]" />
               <div className="md:mt-5">
-                <h3 className="text-[1.75rem] leading-tight font-extrabold md:text-4xl"><span className="text-safran">{i + 1}.</span> {t}</h3>
-                <p className="mt-1.5 max-w-sm text-lg leading-snug">{d}</p>
+                <h3 className="text-2xl leading-tight font-bold md:text-4xl"><span className="text-safran">{i + 1}.</span> {t}</h3>
+                <p className="mt-1.5 max-w-sm leading-normal text-white/90 md:text-lg">{d}</p>
               </div>
             </li>
           ))}
@@ -99,10 +99,10 @@ export function Accueil() {
       </section>
 
       {/* Frais */}
-      <section className="bande bg-fuchsia sur-sombre py-12 text-white md:grid md:grid-cols-[1fr_1.35fr] md:items-center md:gap-14 md:py-20">
+      <section className="bande bg-sable py-12 md:grid md:bg-fuchsia md:text-white md:grid-cols-[1fr_1.35fr] md:items-center md:gap-14 md:py-20">
         <div>
           <h2 className="titre">Les frais, dès maintenant</h2>
-          <p className="mt-3 max-w-sm text-lg">Voici ce que tu paies pour {fcfa(10000)} de courses.</p>
+          <p className="mt-3 max-w-sm md:text-lg">Voici ce que tu paies pour {fcfa(10000)} de courses.</p>
         </div>
         <div className="mt-8 grid gap-6 sm:grid-cols-2 md:mt-0">
           <Recu titre="Depuis le Cameroun" lignes={[["Tes courses", fcfa(10000)], [`Frais ${config.nom}`, fcfa(0)]]} total={fcfa(10000)} />
@@ -121,7 +121,7 @@ export function Accueil() {
         <Photo nom="commercant" alt="Un commerçant souriant devant les rayons de sa boutique" largeur={1300} hauteur={1130} sizes="(min-width: 768px) 50vw, 60vw" className="aspect-[5/4] w-full md:aspect-auto md:h-full md:max-h-[36rem]" />
         <div className="px-5 py-10 md:self-center md:px-14">
           <h2 className="titre">Vous avez un magasin&nbsp;?</h2>
-          <p className="mt-3 max-w-md text-lg">Recevez des commandes déjà payées. Sans abonnement : une commission seulement quand la commande est récupérée.</p>
+          <p className="mt-3 max-w-md leading-normal text-white/90 md:text-lg">Recevez des commandes déjà payées. Sans abonnement : une commission seulement quand la commande est récupérée.</p>
           <button type="button" onClick={() => bientot("Devenir partenaire")} className="bouton mt-6 min-h-14 w-full bg-safran text-lg text-texte hover:bg-[#FFC248] sm:w-auto sm:px-10">Devenir partenaire</button>
         </div>
       </section>

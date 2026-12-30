@@ -38,10 +38,10 @@
   padding-inline: max(1.25rem, env(safe-area-inset-left), calc((100% - 76rem) / 2));
 }
 @utility titre {
-  font-size: clamp(2.25rem, 5vw, 4rem);
-  line-height: 1;
-  font-weight: 900;
-  letter-spacing: -0.04em;
+  font-size: clamp(1.875rem, 5vw, 4rem);
+  line-height: 1.08;
+  font-weight: 800;
+  letter-spacing: -0.025em;
 }
 @utility defile {
   scrollbar-width: none;

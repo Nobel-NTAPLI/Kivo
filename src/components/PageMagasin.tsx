@@ -38,10 +38,10 @@ export function PageMagasin({ id }: { id: string }) {
           <Photo nom={m.id} alt="" largeur={1000} hauteur={750} sizes="(min-width: 768px) 50vw, 60vw" prioritaire className="absolute inset-0 size-full" />
           <p className="absolute bottom-0 left-0 rounded-tr-xl bg-prune px-5 py-3 leading-none text-white">Prêt en <strong className="text-2xl">{m.delai.replaceAll(" ", "\u00a0")}</strong></p>
         </div>
-        <div className="px-5 pt-3 pb-6 md:self-center md:py-10 md:pr-16 md:pl-[max(1.25rem,calc((100vw-76rem)/2))]">
+        <div className="px-5 pt-3 pb-7 md:self-center md:py-10 md:pr-16 md:pl-[max(1.25rem,calc((100vw-76rem)/2))]">
           <Link href="/#magasins" className="-ml-1 inline-flex min-h-11 items-center gap-1.5 font-bold text-prune underline-offset-4 hover:underline"><Retour />Tous les magasins</Link>
-          <h1 className="mt-1 text-[clamp(2.75rem,12vw,4rem)] leading-[0.95] font-black tracking-[-0.045em] text-prune md:text-[clamp(3.25rem,5.4vw,5.25rem)]">{m.nom}</h1>
-          <p className="mt-3 text-lg font-medium">{m.quartier}, ouvert de {heures(m.horaires)}</p>
+          <h1 className="mt-1 text-[clamp(2rem,10vw,3.5rem)] leading-[1.06] font-extrabold tracking-[-0.025em] text-prune md:text-[clamp(3.25rem,5.4vw,5.25rem)] md:leading-none">{m.nom}</h1>
+          <p className="mt-2 md:mt-3 md:text-lg">{m.quartier}, ouvert de {heures(m.horaires)}</p>
           <ChoixMode className="mt-5 max-w-md" />
         </div>
       </section>
@@ -79,7 +79,7 @@ export function PageMagasin({ id }: { id: string }) {
             const produits = visibles.filter((p) => p.rayon === r);
             return produits.length > 0 && (
               <section key={r} className="mb-14 last:mb-0">
-                <h2 className="text-3xl leading-none font-black tracking-[-0.04em] text-prune md:text-5xl">{r}</h2>
+                <h2 className="text-2xl leading-tight font-extrabold tracking-[-0.02em] text-prune md:text-5xl">{r}</h2>
                 <ul className="mt-5 grid grid-cols-2 gap-x-4 gap-y-9 md:mt-7 md:grid-cols-3 md:gap-x-6 lg:grid-cols-5">
                   {produits.map((p) => (
                     <li key={p.id}>
