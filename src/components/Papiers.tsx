@@ -19,14 +19,14 @@ type RecuProps = { titre: string; lignes: [string, string][]; total: string };
 export function Recu({ titre, lignes, total }: RecuProps) {
   return (
     <div className="dentele bg-white px-5 pt-5 text-texte">
-      <h3 className="text-xl font-extrabold">{titre}</h3>
-      <dl className="mt-3 border-t-2 border-dashed border-texte/30 pt-3 text-lg tabular-nums">
+      <h3 className="text-lg font-bold md:text-xl">{titre}</h3>
+      <dl className="mt-3 border-t-2 border-dashed border-texte/30 pt-3 tabular-nums md:text-lg">
         {lignes.map(([nom, montant]) => (
           <div key={nom} className="flex justify-between gap-3 py-0.5"><dt>{nom}</dt><dd className="font-semibold">{montant}</dd></div>
         ))}
         <div className="mt-3 border-t-2 border-dashed border-texte/30 pt-3">
           <dt className="font-bold">Tu paies</dt>
-          <dd className="text-[2.5rem] leading-none font-black tracking-[-0.04em] whitespace-nowrap">{total}</dd>
+          <dd className="mt-1 text-[2rem] leading-none font-extrabold tracking-[-0.025em] md:text-[2.5rem] whitespace-nowrap">{total}</dd>
         </div>
       </dl>
     </div>
