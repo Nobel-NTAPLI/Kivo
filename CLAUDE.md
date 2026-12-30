@@ -10,6 +10,9 @@ Commande de courses en ligne à Yaoundé, paiement en ligne, retrait en magasin 
 ## Technique
 Next.js 16 (App Router), React 19, TypeScript, Tailwind 4. Site installable (PWA), pas d'app Play Store au départ. Pas encore de serveur ni de base de données : les données d'exemple sont dans `src/donnees.ts`.
 - `src/config.ts` : nom, couleurs, taux de change, frais.
+- `src/commandes.ts` : commandes, comptes, prix changés par le magasin, commandes d'exemple.
+- `src/memoire.ts` : lecture et écriture dans le navigateur. À remplacer par le serveur plus tard.
+- `src/temps.ts` : créneaux, toujours à l'heure de Yaoundé.
 - `src/components/Etat.tsx` : panier et mode, gardés dans `localStorage`.
 - `src/components/Cadre.tsx` : en-tête, pied de page, panier, messages.
 - `src/components/Logo.tsx` : logo de Nobel, à ne pas redessiner. `clair` pour un fond sombre.
@@ -34,4 +37,14 @@ Orange Money et MTN MoMo au Cameroun, carte bancaire pour la diaspora. Le presta
 - Pas de faux avis, de faux chiffres ni de logos de vrais magasins. La démo dit que les magasins et les prix sont fictifs.
 
 ## État
-Faits : accueil, page Magasin, panier en fenêtre. Pas faits : paiement, code de retrait, connexion, espace magasin, pages du pied de page (elles disent « bientôt disponible »).
+Toutes les pages de la démo existent. Rien n'est envoyé : tout reste dans le navigateur (`localStorage`).
+- Client : `/`, `/magasin/[id]`, `/magasin/[id]/[produit]`, `/retrait`, `/paiement`, `/suivi`, `/connexion`, `/compte`.
+- Magasin : `/espace-magasin` (commandes, code, ventes du jour), `/espace-magasin/produits`, `/partenaires`.
+- Équipe : `/admin`, sans lien depuis le site.
+- Textes : `/aide`, `/contact`, `/conditions`, `/confidentialite` (textes provisoires, à faire relire).
+
+Pour montrer la démo : commander dans un onglet, ouvrir l'espace magasin dans un autre, les deux se mettent à jour ensemble.
+
+Choix de Claude, à confirmer par Nobel : les 3 € de frais suivent le lieu du paiement (France), pas le mode « Pour un proche » ; le code s'affiche seulement quand la commande est prête ; annulation possible tant que le magasin n'a pas commencé ; commande gardée 48 h ; produit manquant remboursé, sans remplacement.
+
+Reste à faire : serveur et base de données, vrais comptes (client, magasin, équipe), vrai paiement, envoi des codes et des messages. Le code devra alors être créé et vérifié par le serveur.
