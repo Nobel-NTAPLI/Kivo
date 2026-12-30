@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-prune: var(--c-prune);
+  --color-nuit: var(--c-nuit);
+  --color-safran: var(--c-safran);
+  --color-fuchsia: var(--c-fuchsia);
+  --color-sable: var(--c-sable);
+  --color-texte: var(--c-texte);
+  --font-logo: var(--police-logo), system-ui, sans-serif;
+  --font-corps: var(--police-corps), system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: #fff;
+    color: var(--c-texte);
+    font-family: var(--font-corps);
+    overflow-x: clip;
+  }
+  /* La page ne défile pas derrière une fenêtre ouverte. */
+  html:has(dialog[open]) { overflow: hidden; }
+  h1, h2, h3 { text-wrap: balance; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--c-safran); outline-offset: 3px; }
+  :focus-visible { outline-color: var(--c-fuchsia); }
+  .sur-sombre :focus-visible { outline-color: var(--c-safran); }
+  input[type="search"]::-webkit-search-cancel-button { display: none; }
+}
+
+@utility bande {
+  padding-inline: max(1.25rem, env(safe-area-inset-left), calc((100% - 76rem) / 2));
+}
+@utility titre {
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  line-height: 1;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+}
+@utility defile {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+/* Bord dentelé d'un reçu déchiré. */
+@utility dentele {
+  --d: 0.75rem;
+  padding-bottom: calc(var(--d) + 1.25rem);
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / var(--d) 100%;
+}
+@utility bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0.625rem 1.5rem;
+  border-radius: 0.625rem;
+  font-weight: 700;
+  transition: background-color 0.15s, transform 0.1s;
+  &:active { transform: scale(0.97); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
